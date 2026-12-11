@@ -79,6 +79,13 @@ export const images = {
     alt: "SchoolOS AI assistant answering what needs attention today and naming its source",
     caption: "The AI assistant answers from school records and shows its source.",
   },
+  schoolAssistantPanel: {
+    src: `${path}/schoolos-assistant-panel.png`,
+    width: 267,
+    height: 597,
+    alt: "SchoolOS AI assistant panel answering what needs attention today, with attendance and fee figures and their source",
+    caption: "The AI assistant answers from school records and shows its source.",
+  },
   schoolDashboard: {
     src: `${path}/schoolos-dashboard.png`,
     width: 1225,

@@ -80,7 +80,7 @@ export default function Home() {
           <Shot
             className="shot-overlap"
             image={site.schoolos.images[1]}
-            sizes="(max-width: 680px) 92vw, 560px"
+            sizes="280px"
           />
         </div>
       </section>

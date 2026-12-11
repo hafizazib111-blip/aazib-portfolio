@@ -393,7 +393,7 @@ export const site = {
       "AI assistant",
     ],
     website: "https://schoolosai.com",
-    images: [images.schoolPerformance, images.schoolAssistant],
+    images: [images.schoolPerformance, images.schoolAssistantPanel],
   },
   skybizz: {
     label: "SkyBizz Technologies · Co-Founder & Technical Lead",

@@ -677,6 +677,7 @@ figcaption {
 
 .school-shots {
   position: relative;
+  container-type: inline-size;
   padding-bottom: clamp(40px, 7vw, 100px);
   margin-top: clamp(48px, 6.4vw, 92px);
 }
@@ -685,7 +686,7 @@ figcaption {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 40%;
+  width: min(280px, 22cqw);
 }
 
 .shot-overlap img {
@@ -1675,10 +1676,12 @@ figcaption {
 
   .shot-overlap {
     position: static;
-    width: 100%;
+    width: min(280px, 100%);
+    justify-self: end;
   }
 
   .shot-overlap img {
+    border: 1px solid var(--hairline);
     box-shadow: none;
   }
 
