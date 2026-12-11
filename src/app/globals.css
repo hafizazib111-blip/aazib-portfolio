@@ -29,6 +29,10 @@ html {
   background: var(--cream);
 }
 
+main {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -469,6 +473,7 @@ a:hover > span > .draw,
 
 .marquee {
   position: absolute;
+  max-width: 100%;
   right: 0;
   bottom: 20px;
   left: 0;
