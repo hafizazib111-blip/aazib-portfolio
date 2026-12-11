@@ -1,0 +1,47 @@
+import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
+import { site } from "@/content/site";
+
+export const alt = `${site.name} — ${site.labels.caseStudy}`;
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return site.caseStudies.map(({ slug }) => ({ slug }));
+}
+
+export default async function OpenGraphImage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const study = site.caseStudies.find((item) => item.slug === slug);
+  if (!study) notFound();
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          background: "#0A0C10",
+          color: "#F3F5F7",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "72px",
+          fontFamily: "sans-serif",
+        }}
+      >
+        <div style={{ color: "#A3ADBA", fontSize: 24 }}>{site.roles}</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div style={{ fontSize: 68, fontWeight: 700 }}>{study.name}</div>
+          <div style={{ color: "#A3ADBA", fontSize: 28 }}>{study.summary}</div>
+        </div>
+        <div style={{ color: "#2F7BFF", fontSize: 25 }}>{site.name}</div>
+      </div>
+    ),
+    size,
+  );
+}
