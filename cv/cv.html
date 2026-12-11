@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Muhammad Aazib Shahbaz CV</title>
+<style>
+@font-face{font-family:Geist;src:url(../node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Geist;src:url(../node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Geist;src:url(../node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Bricolage;src:url(../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Bricolage;src:url(../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2);font-weight:700}
+@page{size:A4;margin:14mm 16mm 13mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Geist,sans-serif;font-size:10.2pt;line-height:1.42;color:#1d232b;}
+h1{font-family:Bricolage,sans-serif;font-weight:700;font-size:25pt;letter-spacing:-.3pt;line-height:1.05;color:#0a0c10}
+.role{font-family:Bricolage,sans-serif;font-weight:600;font-size:11.5pt;color:#1f5fd6;margin-top:3pt}
+.contact{margin-top:4pt;font-size:9.2pt;color:#4a5361;display:flex;flex-wrap:wrap;gap:3pt 12pt}
+.summary{margin-top:7pt;font-size:10pt;color:#1d232b;border-left:2.5pt solid #1f5fd6;padding-left:8pt}
+h2{break-after:avoid;font-family:Bricolage,sans-serif;font-weight:700;font-size:10.5pt;letter-spacing:1.1pt;text-transform:uppercase;color:#0a0c10;margin:13pt 0 5pt;padding-bottom:3pt;border-bottom:.8pt solid #d5dae1}
+.job{margin-bottom:8pt;break-inside:avoid}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10pt}
+.title{font-weight:600;font-size:10.6pt;color:#0a0c10}
+.org{color:#1f5fd6;font-weight:500}
+.date{font-size:9.2pt;color:#5a6472;white-space:nowrap}
+ul{margin-top:2.5pt;padding-left:11pt}
+li{margin-bottom:1.6pt}
+li::marker{color:#1f5fd6}
+.stack{font-size:9.2pt;color:#5a6472;margin-top:1.5pt}
+.grid{display:grid;grid-template-columns:24mm 1fr;gap:3pt 8pt}
+.grid b{font-weight:600;color:#0a0c10}
+.row{break-inside:avoid;display:flex;justify-content:space-between;gap:10pt;margin-bottom:1.5pt}
+.row span:first-child b{font-weight:600;color:#0a0c10}
+.co{font-family:Bricolage,sans-serif;font-weight:700;font-size:11.4pt;color:#0a0c10}
+.co .org{font-family:Geist,sans-serif;font-size:10.2pt}
+.prod{break-inside:avoid;margin:4pt 0 0 9pt;padding-left:8pt;border-left:1pt solid #d5dae1}
+.pname{font-weight:600;font-size:10.2pt;color:#1f5fd6}
+.pmeta{font-size:9pt;color:#5a6472;font-weight:400}
+.lead{margin-top:2pt}
+</style>
+</head>
+<body>
+<h1>Muhammad Aazib Shahbaz</h1>
+<div class="role">Founder &nbsp;·&nbsp; Technical Lead &nbsp;·&nbsp; Full-Stack Developer &nbsp;·&nbsp; Product Lead</div>
+<div class="contact">
+<span>Lahore, Pakistan</span>
+<span>0324-4942369</span>
+<span>hafizazib111@gmail.com</span>
+<span>linkedin.com/in/muhammad-aazib-shahbaz-98697b340</span>
+<span>github.com/hafizazib111-blip</span>
+</div>
+<p class="summary">Co-founder of two software companies. At SkyBizz Technologies, our software house, I lead the technical side of our ERP products and client projects, from requirements to delivery. At SchoolOS AI, our product company, I lead product strategy, roadmap and requirements for an AI-powered school platform. Open to new software projects through SkyBizz Technologies.</p>
+
+<h2>Experience</h2>
+<div class="job">
+<div class="top"><span class="co">SkyBizz Technologies <span class="org">· Co-Founder &amp; Technical Lead</span></span><span class="date">Jul 2026 to present</span></div>
+<p class="lead">Co-founded an AI-native software house with Abubaker Chughtai. We build our own ERP products and take paid software projects for clients in Pakistan and abroad: business software, web and mobile apps, AI tools and automation, with deployment and support.</p>
+<ul style="margin-bottom:2pt"><li>Lead client projects end to end: requirements, scoping and estimates, solution design, delivery and after-launch support.</li></ul>
+<div class="prod">
+<div class="pname">SkyBizz Desktop <span class="pmeta">· commercial Windows ERP, one-time license, in use with multiple businesses</span></div>
+<ul>
+<li>Led architecture, development and releases of a sales, purchase and inventory ERP built for any trading business.</li>
+<li>Built goods receiving, sales and invoicing, inventory with weighted average costing, sales and purchase returns, customer and supplier ledgers, expenses, reports, PDF documents and daily backup.</li>
+<li>Designed safe upgrades: in-place database migrations, an automatic backup before each run, and tests on copies of a live database so no record is lost.</li>
+</ul>
+<div class="stack">Electron, React, TypeScript, SQLite</div>
+</div>
+<div class="prod">
+<div class="pname">SkyBizz Cloud <span class="pmeta">· multi-tenant web ERP, in development</span></div>
+<ul>
+<li>Leading a cloud ERP for distributors, wholesalers and retailers, with one core system and business-type packs.</li>
+<li>Wrote the SRS, C4 architecture diagrams, decision records and domain model before coding. Business rules live in TypeScript domain services.</li>
+<li>Designed tenant data isolation with PostgreSQL row-level security, owner, manager, cashier and accountant roles, carton and piece units, foreign-currency purchases, Excel import and a data converter for onboarding.</li>
+</ul>
+<div class="stack">Next.js, TypeScript, Supabase, PostgreSQL (RLS), Vercel</div>
+</div>
+</div>
+<div class="job">
+<div class="top"><span class="co">SchoolOS AI <span class="org">· Co-Founder &amp; Product Lead</span></span><span class="date">Jul 2026 to present</span></div>
+<p class="lead">Co-founded an AI-powered school management platform for schools in Pakistan. I lead the product and work with the Technical Lead across the full product lifecycle. schoolosai.com</p>
+<ul>
+<li>Own product vision, strategy, roadmap and requirements, and prioritize features by what schools need most.</li>
+<li>Studied how schools run and turned their problems into modules: admissions, students, teachers, fees, attendance, timetable, class diary, calendar and inquiry management.</li>
+<li>Defined workflows and access for owners, principals, accountants and teachers, and per-school settings such as fee due dates and timetables.</li>
+<li>Shaped the AI assistant for school staff: answers in English, Urdu and Roman Urdu, shows its source and respects each role's access.</li>
+<li>Planned customization for each school's needs, and verify every release against the requirements before it ships.</li>
+</ul>
+<div class="stack">Platform: Next.js, TypeScript, Supabase, PostgreSQL, Vercel, AI assistant</div>
+</div>
+<div class="job">
+<div class="top"><span class="title">Software Quality Engineering Intern <span class="org">· Big Brains</span></span><span class="date">2026</span></div>
+<ul><li>Tested a live EdTech web platform and Android app: functional and UI testing, test cases, security checks for SQL injection, XSS and authorization, API inspection and Selenium automation.</li></ul>
+</div>
+
+<h2>Skills</h2>
+<div class="grid">
+<b>Full-stack</b><span>TypeScript, JavaScript, React, Next.js, Electron, Tailwind CSS</span>
+<b>Cloud</b><span>Supabase, PostgreSQL, row-level security, Vercel</span>
+<b>Data</b><span>SQL, PostgreSQL, SQLite, database design and migrations</span>
+<b>Quality</b><span>Test case design, functional and security testing, API inspection, Selenium</span>
+<b>Architecture</b><span>System design, C4 model, decision records, domain modeling, multi-tenant design</span>
+<b>Product</b><span>Product vision and strategy, roadmap planning, requirements analysis (SRS), user stories, feature prioritization, user research, workflow and UX design, release planning and acceptance testing, stakeholder alignment</span>
+<b>Founder</b><span>Business analysis, client discovery, project scoping and estimation, solution proposals, client communication, market research, product positioning, team coordination</span>
+</div>
+
+<h2>Education</h2>
+<div class="row"><span><b>BS Software Engineering</b>, University of Management and Technology, Lahore</span><span class="date">2024 to 2028</span></div>
+<div class="row"><span><b>FSc Pre-Engineering</b>, Punjab Group of Colleges, Lahore</span><span class="date">2022 to 2024</span></div>
+<div class="row"><span><b>Matriculation</b>, Pak Crescent Model School, Lahore</span><span class="date">2020 to 2022</span></div>
+
+<h2>Certifications</h2>
+<div class="row"><span><b>DevOps &amp; DevSecOps Workshop</b>, ISDI Limited</span><span class="date">2026</span></div>
+<div class="row"><span><b>CS302: Software Engineering</b>, Saylor University</span><span class="date">2026</span></div>
+<div class="row"><span><b>Web Development</b>, Peak Solutions</span><span class="date">2024</span></div>
+</body>
+</html>
