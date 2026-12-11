@@ -5,3 +5,5 @@ build/
 *.tsbuildinfo
 .env*
 !.env.example
+
+screenshots/

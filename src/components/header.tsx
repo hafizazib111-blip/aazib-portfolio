@@ -1,22 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { MagneticLink } from "@/components/magnetic";
 import { site } from "@/content/site";
 
 export function Header() {
+  const home = usePathname() === "/";
   const [hidden, setHidden] = useState(false);
+  const [top, setTop] = useState(true);
   const [active, setActive] = useState("");
 
   useEffect(() => {
     let previousY = window.scrollY;
-    const onScroll = () => {
+    const update = () => {
       const currentY = window.scrollY;
-      setHidden(currentY > 160 && currentY > previousY);
+      const split =
+        home && window.matchMedia("(min-width: 1024px)").matches;
+      const overHero = split && currentY < window.innerHeight - 80;
+      setTop(currentY <= 80);
+      setHidden(
+        currentY > 80 &&
+          (overHero || (currentY > 160 && currentY > previousY)),
+      );
       previousY = currentY;
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
 
     const sections = site.navigation
       .map(({ href }) => document.querySelector(href))
@@ -36,22 +47,27 @@ export function Header() {
     sections.forEach((section) => observer.observe(section));
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
       observer.disconnect();
     };
-  }, []);
+  }, [home]);
+
+  const current = home ? active : "";
 
   return (
-    <header className={`site-header ${hidden ? "header-hidden" : ""}`}>
-      <nav aria-label={site.labels.mainNavigation} className="nav-shell">
-        <Link aria-label={`AS, ${site.name}`} className="nav-mark" href="/">
-          AS
+    <header
+      className={`site-header ${home && top ? "header-split" : ""} ${hidden ? "header-hidden" : ""}`}
+    >
+      <nav aria-label={site.labels.mainNavigation} className="nav">
+        <Link className="nav-name" href="/">
+          {site.shortName}
         </Link>
         <div className="nav-links">
           {site.navigation.map((item) => (
             <Link
-              aria-current={active === item.href ? "location" : undefined}
-              className={active === item.href ? "nav-link active" : "nav-link"}
+              aria-current={current === item.href ? "location" : undefined}
+              className={`draw ${current === item.href ? "is-current" : ""}`}
               href={`/${item.href}`}
               key={item.href}
             >
@@ -59,10 +75,9 @@ export function Header() {
             </Link>
           ))}
         </div>
-        <Link className="button button-primary nav-cta" href="/#contact">
+        <MagneticLink className="button button-small" href="/#contact">
           {site.labels.startProject}
-          <ArrowUpRight aria-hidden="true" size={16} />
-        </Link>
+        </MagneticLink>
       </nav>
     </header>
   );

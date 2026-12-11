@@ -1,284 +1,251 @@
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import {
-  ArrowUp,
-  ArrowRight,
-  ArrowUpRight,
-} from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
-import { HeroPortrait } from "@/components/hero-portrait";
-import { MagneticLink } from "@/components/magnetic-link";
+import { Hero } from "@/components/hero";
+import { MagneticLink } from "@/components/magnetic";
 import { Reveal, RevealHeading } from "@/components/reveal";
-import { RoleList } from "@/components/role-list";
-import { SchoolTopics } from "@/components/school-topics";
-import { Screenshot } from "@/components/screenshot";
+import { Rows } from "@/components/rows";
+import { Shot } from "@/components/shot";
+import { Tags } from "@/components/tags";
+import { Topics } from "@/components/topics";
 import { TradeScene } from "@/components/trade-scene";
 import { site } from "@/content/site";
-import { getScreenshots } from "@/lib/screenshots";
 
-const portraitPath = join(process.cwd(), "public", "images", "aazib.jpg");
-const hasPortrait = existsSync(portraitPath);
 const hasCv = existsSync(join(process.cwd(), "public", "cv.pdf"));
+const { labels } = site;
+
+function splitLead(item: string) {
+  const index = item.indexOf(",");
+  return [item.slice(0, index), item.slice(index)];
+}
 
 export default function Home() {
-  const [schoolScreenshot] = getScreenshots(site.schoolos.screenshots);
   return (
     <main id="main">
-      <section className="hero section-wrap">
-        <div className="hero-copy">
-          <p className="eyebrow hero-roles">{site.roles}</p>
-          <h1 className="hero-name" aria-label={site.name}>
-            {site.nameLines.map((part, index) => (
-              <span
-                className="hero-name-line"
-                key={`${part}-${index}`}
-                style={{ animationDelay: `${index * 0.12}s` }}
+      <Hero />
+
+      <section className="section wrap about" id="about">
+        <p className="label">{site.about.label}</p>
+        <div>
+          <RevealHeading lines={site.about.heading} />
+          <Reveal as="p" className="about-lead">
+            {site.about.lead}
+          </Reveal>
+          <div className="about-paragraphs">
+            {site.about.paragraphs.map((paragraph, index) => (
+              <Reveal as="p" index={index} key={paragraph}>
+                {paragraph}
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section wrap school" id="schoolos">
+        <div className="school-columns">
+          <Topics items={site.schoolos.topics} label={site.schoolos.name} />
+          <div className="school-copy">
+            <p className="label">{site.schoolos.label}</p>
+            <RevealHeading lines={site.schoolos.heading} />
+            <p className="school-introduction">{site.schoolos.introduction}</p>
+            <div className="links">
+              <Link
+                aria-label={`${labels.readCaseStudy}: ${site.schoolos.name}`}
+                className="underlined"
+                href="/work/schoolos-ai"
               >
-                {part}
-              </span>
-            ))}
-          </h1>
-          <h2 className="hero-title">{site.title}</h2>
-          <p className="hero-intro">{site.introduction}</p>
-          <div className="hero-actions">
-            <MagneticLink
-              className="button button-primary"
-              href="#contact"
-            >
-              {site.labels.startProject}
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </MagneticLink>
-            <MagneticLink className="button button-quiet" href="#skybizz">
-              {site.labels.seeWork}
-              <ArrowRight aria-hidden="true" size={17} />
-            </MagneticLink>
-          </div>
-          <div className="hero-facts">
-            {site.facts.map((fact) => (
-              <span key={fact}>{fact}</span>
-            ))}
+                {labels.readCaseStudy}
+              </Link>
+              <a
+                className="underlined"
+                href={site.schoolos.website}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {labels.visitSchool} <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> ({labels.newTab})</span>
+              </a>
+            </div>
+            <h3 className="label">{labels.myRole}</h3>
+            <Rows items={site.schoolos.role} numbered />
+            <Tags items={site.schoolos.platform} label={labels.platform} />
           </div>
         </div>
-        <HeroPortrait hasPortrait={hasPortrait} />
-      </section>
-
-      <section className="about-section section-wrap" id="about">
-        <div className="section-heading">
-          <p className="eyebrow">{site.labels.aboutLabel}</p>
-          <RevealHeading lines={site.labels.aboutHeadingLines} />
-        </div>
-        <div className="about-content">
-          <p className="about-lead">{site.about.introduction}</p>
-          <div className="about-detail">
-            {site.about.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+        <div className="school-shots">
+          <Shot
+            image={site.schoolos.images[0]}
+            sizes="(max-width: 1440px) 92vw, 1312px"
+          />
+          <Shot
+            className="shot-overlap"
+            image={site.schoolos.images[1]}
+            sizes="(max-width: 680px) 92vw, 560px"
+          />
         </div>
       </section>
 
-      <section className="skybizz-section" id="skybizz">
-        <div className="section-wrap skybizz-intro">
-          <div className="skybizz-heading">
-            <p className="eyebrow">{site.labels.skybizzLabel}</p>
-            <RevealHeading lines={site.labels.skybizzHeadingLines} />
-            <p className="role-label">{site.skybizz.role}</p>
+      <section id="skybizz">
+        <div className="section wrap sky">
+          <div className="sky-heading">
+            <div>
+              <p className="label">{site.skybizz.label}</p>
+              <RevealHeading lines={site.skybizz.heading} />
+            </div>
+            <p>{site.skybizz.introduction}</p>
           </div>
-          <p className="skybizz-description">{site.skybizz.introduction}</p>
+          <div className="products">
+            {site.skybizz.products.map((product) => (
+              <article className="product" key={product.slug}>
+                <div className="product-meta">
+                  <p className="label">{product.label}</p>
+                  <p>{product.note}</p>
+                </div>
+                <h3>{product.name}</h3>
+                <p className="product-description">{product.description}</p>
+                <Shot
+                  className="shot-cover"
+                  image={product.image}
+                  sizes="(max-width: 900px) 92vw, 600px"
+                />
+                <div className="product-role">
+                  <h4 className="label">{labels.myRole}</h4>
+                  <Rows items={product.role} />
+                </div>
+                <Tags items={product.stack} label={labels.stack} />
+                <div className="links">
+                  <Link
+                    aria-label={`${labels.readCaseStudy}: ${product.name}`}
+                    className="underlined"
+                    href={`/work/${product.slug}`}
+                  >
+                    {labels.readCaseStudy}
+                  </Link>
+                  {product.demo && (
+                    <a className="underlined" href="#contact">
+                      {labels.askDemo}
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
         <TradeScene />
-        <div className="section-wrap product-list">
-          {site.skybizz.products.map((product) => {
-            const [screenshot] = getScreenshots(product.screenshots);
-            return (
-              <article className="product-block" key={product.slug}>
-                <div className="product-main">
-                  <p className="eyebrow">{product.status}</p>
-                  <h3>{product.name}</h3>
-                  <p>{product.description}</p>
-                  <ul className="stack-list" aria-label={site.labels.stack}>
-                    {product.stack.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <div className="product-links">
-                    <Link
-                      className="text-link"
-                      href={`/work/${product.slug}`}
-                      aria-label={`${site.labels.readCaseStudy}: ${product.name}`}
-                    >
-                      {site.labels.readCaseStudy}
-                      <ArrowUpRight aria-hidden="true" size={18} />
-                    </Link>
-                    {product.demo && (
-                      <a className="text-link" href="#contact">
-                        {site.labels.askDemo}
-                        <ArrowUpRight aria-hidden="true" size={18} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <div className="product-role">
-                  <h4 className="eyebrow">{site.labels.myRole}</h4>
-                  <RoleList items={product.role} />
-                </div>
-                {screenshot && (
-                  <div className="product-shot">
-                    <Screenshot
-                      alt={`${product.name} ${site.labels.screenshot}`}
-                      sizes="(max-width: 680px) 92vw, 1220px"
-                      src={screenshot}
-                    />
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
       </section>
 
-      <SchoolTopics>
-        <div className="school-role">
-          <div className="school-role-heading">
-            <h3>{site.labels.myRole}</h3>
-            <ul className="stack-list" aria-label={site.labels.platform}>
-              {site.schoolos.platform.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+      <div className="raised">
+        <section className="section wrap split">
+          <div>
+            <p className="label">{site.process.label}</p>
+            <RevealHeading lines={site.process.heading} />
           </div>
-          <RoleList items={site.schoolos.responsibilities} numbered />
-        </div>
-        {schoolScreenshot && (
-          <div className="school-shot">
-            <Screenshot
-              alt={`${site.schoolos.name} ${site.labels.screenshot}`}
-              sizes="(max-width: 680px) 92vw, 1220px"
-              src={schoolScreenshot}
-            />
-          </div>
-        )}
-      </SchoolTopics>
+          <Rows
+            className="rows-large"
+            items={site.process.steps}
+            numbered
+            titleAs="h3"
+          />
+        </section>
+      </div>
 
-      <section className="process-section section-wrap">
-        <div className="section-heading process-heading">
-          <p className="eyebrow">{site.labels.processLabel}</p>
-          <RevealHeading lines={site.labels.processHeadingLines} />
+      <section className="section wrap split">
+        <div>
+          <p className="label">{site.services.label}</p>
+          <RevealHeading lines={site.services.heading} />
+          <p className="services-introduction">{site.services.introduction}</p>
+          <MagneticLink className="button" href="#contact">
+            {labels.startProject}
+          </MagneticLink>
         </div>
-        <ol className="process-list">
-          {site.process.steps.map((step, index) => (
-            <Reveal as="li" className="process-row" index={index} key={step.title}>
-              <span className="process-index">0{index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+        <ol className="rows rows-numbered services">
+          {site.services.items.map((service, index) => (
+            <Reveal as="li" className="row" index={index} key={service}>
+              <span aria-hidden="true" className="row-number">
+                {index + 1}
+              </span>
+              <h3>{service}</h3>
             </Reveal>
           ))}
         </ol>
       </section>
 
-      <section className="services-section section-wrap">
-        <div className="services-heading">
-          <p className="eyebrow">{site.labels.servicesLabel}</p>
-          <RevealHeading lines={site.labels.servicesHeadingLines} />
-          <p className="services-introduction">{site.services.introduction}</p>
-        </div>
-        <div>
-          <ul className="service-list">
-            {site.services.items.map((service, index) => (
-              <Reveal as="li" index={index} key={service}>
-                <h3>{service}</h3>
+      <div className="wrap ruled">
+        <div className="section facts">
+          <section>
+            <RevealHeading lines={site.skills.heading} />
+            <dl className="rows">
+              {site.skills.groups.map((group, index) => (
+                <Reveal className="row" index={index} key={group.name}>
+                  <dt>{group.name}</dt>
+                  <dd>{group.items}</dd>
+                </Reveal>
+              ))}
+            </dl>
+          </section>
+          <section>
+            <RevealHeading lines={site.background.heading} />
+            <ul className="rows">
+              {site.background.items.map((item, index) => {
+                const [lead, rest] = splitLead(item);
+                return (
+                  <Reveal as="li" className="row" index={index} key={item}>
+                    <strong>{lead}</strong>
+                    {rest}
+                  </Reveal>
+                );
+              })}
+              <Reveal
+                as="li"
+                className="row"
+                index={site.background.items.length}
+              >
+                {site.background.location}
               </Reveal>
-            ))}
-          </ul>
-          <MagneticLink
-            className="button button-primary services-cta"
-            href="#contact"
-          >
-            {site.labels.startProject}
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </MagneticLink>
+            </ul>
+          </section>
         </div>
-      </section>
+      </div>
 
-      <section className="skills-section section-wrap">
-        <div className="skills-heading">
-          <p className="eyebrow">{site.labels.skillsLabel}</p>
-          <RevealHeading lines={site.labels.skillsHeadingLines} />
-        </div>
-        <div className="skill-groups">
-          {site.skills.groups.map((group, index) => (
-            <Reveal className="skill-row" index={index} key={group.name}>
-              <h3>{group.name}</h3>
-              <p>{group.items}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="background-section section-wrap">
-        <div className="background-heading">
-          <p className="eyebrow">{site.labels.backgroundLabel}</p>
-          <RevealHeading lines={site.labels.backgroundHeadingLines} />
-        </div>
-        <div className="background-content">
-          <ul>
-            {site.background.items.map((item, index) => (
-              <Reveal as="li" index={index} key={item}>{item}</Reveal>
-            ))}
-          </ul>
-          <p className="location-note">{site.background.location}</p>
-          {hasCv && (
-            <a className="text-link" href="/cv.pdf" download>
-              {site.labels.downloadCv}
-              <ArrowUp aria-hidden="true" size={18} />
-            </a>
-          )}
-        </div>
-      </section>
-
-      <section className="contact-section section-wrap" id="contact">
-        <div className="contact-copy">
-          <p className="eyebrow">{site.labels.contactLabel}</p>
-          <RevealHeading lines={site.labels.contactHeadingLines} />
-          <p>{site.contact.introduction}</p>
-          <div className="contact-links">
-            <a
-              className={!process.env.NEXT_PUBLIC_WEB3FORMS_KEY ? "contact-linkedin contact-linkedin-primary" : "contact-linkedin"}
-              href={site.contact.linkedin}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>{site.labels.linkedIn}</span>
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-            <a href={site.contact.github} rel="noreferrer" target="_blank">
-              {site.labels.github}
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-            {site.contact.email && (
-              <a href={`mailto:${site.contact.email}`}>
-                {site.contact.email}
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </a>
-            )}
+      <div className="wrap ruled">
+        <section className="section contact" id="contact">
+          <div>
+            <p className="label">{site.contact.label}</p>
+            <RevealHeading lines={site.contact.heading} />
+            <p className="contact-introduction">{site.contact.introduction}</p>
+            <ul className="contact-links">
+              <li>
+                <a href={`mailto:${site.contact.email}`}>
+                  <span className="draw">{site.contact.email}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.contact.linkedin}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span>
+                    <span className="draw">{labels.linkedIn}</span>
+                    <span className="visually-hidden"> ({labels.newTab})</span>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              {hasCv && (
+                <li>
+                  <a download href="/cv.pdf">
+                    <span className="draw">{labels.downloadCv}</span>
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                </li>
+              )}
+            </ul>
           </div>
-        </div>
-        <ContactForm />
-      </section>
-      <footer className="site-footer section-wrap">
-        <Link aria-label={`AS, ${site.name}`} className="nav-mark" href="/">
-          AS
-        </Link>
-        <p>{site.name}</p>
-        <a
-          className="back-to-top"
-          href="#main"
-          aria-label={site.labels.backToTop}
-        >
-          <ArrowUp aria-hidden="true" size={18} />
-        </a>
-      </footer>
+          <ContactForm />
+        </section>
+      </div>
     </main>
   );
 }

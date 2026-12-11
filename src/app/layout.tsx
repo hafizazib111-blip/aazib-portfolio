@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Geist, Instrument_Serif } from "next/font/google";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SiteEffects } from "@/components/site-effects";
 import { site } from "@/content/site";
@@ -15,6 +16,16 @@ const bodyFont = Geist({
   variable: "--font-body",
   display: "swap",
 });
+
+const serifFont = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const viewport: Viewport = { themeColor: "#F4F1EA" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -44,7 +55,8 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: site.roles,
+  jobTitle: "Co-Founder & Technical Lead",
+  knowsAbout: ["Full-stack development"],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Lahore",
@@ -57,7 +69,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="en"
+      className={`${headingFont.variable} ${bodyFont.variable} ${serifFont.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main">
           {site.labels.skipToContent}
@@ -65,6 +80,7 @@ export default function RootLayout({
         <SiteEffects />
         <Header />
         {children}
+        <Footer />
         <script
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
           id="person-schema"

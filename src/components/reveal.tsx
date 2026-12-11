@@ -8,6 +8,7 @@ import {
   type ElementType,
   type ReactNode,
 } from "react";
+import { Accent } from "@/components/accent";
 
 export function Reveal({
   children,
@@ -68,16 +69,15 @@ export function RevealHeading({
   className?: string;
   as?: ElementType;
 }) {
-  const Tag = as;
   return (
-    <Reveal as={Tag} className={`heading-reveal ${className}`}>
+    <Reveal as={as} className={`reveal-heading ${className}`}>
       {lines.map((line, index) => (
-        <span className="heading-line-mask" key={line}>
+        <span className="line-mask" key={line}>
           <span
-            className="heading-line"
+            className="line"
             style={{ "--line-index": index } as CSSProperties}
           >
-            {line}
+            <Accent text={line} />{" "}
           </span>
         </span>
       ))}

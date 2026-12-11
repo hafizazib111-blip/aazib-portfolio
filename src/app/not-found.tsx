@@ -1,14 +1,13 @@
-import Link from "next/link";
+import { MagneticLink } from "@/components/magnetic";
 import { site } from "@/content/site";
 
 export default function NotFound() {
   return (
-    <main className="not-found section-wrap" id="main">
-      <p className="eyebrow">{site.labels.notFound}</p>
-      <h1 className="display-heading">{site.labels.notFound}</h1>
-      <Link className="button button-primary" href="/">
+    <main className="not-found wrap" id="main">
+      <h1>{site.labels.notFound}</h1>
+      <MagneticLink className="button" href="/">
         {site.labels.backHome}
-      </Link>
+      </MagneticLink>
     </main>
   );
 }

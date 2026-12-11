@@ -1,115 +1,108 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowLeft, ArrowUpRight } from "lucide-react";
-import { site, type CaseStudy } from "@/content/site";
+import { MagneticLink } from "@/components/magnetic";
 import { Reveal, RevealHeading } from "@/components/reveal";
-import { RoleList } from "@/components/role-list";
-import { Screenshot } from "@/components/screenshot";
-import { getScreenshots } from "@/lib/screenshots";
+import { Rows } from "@/components/rows";
+import { Phone, Shot } from "@/components/shot";
+import type { WorkImage } from "@/content/images";
+import { site, type CaseStudy } from "@/content/site";
+
+const { labels } = site;
+const sizes = "(max-width: 1440px) 92vw, 1312px";
+
+function Shots({ images }: { images?: readonly WorkImage[] }) {
+  return images?.map((image) => (
+    <Shot caption image={image} key={image.src} sizes={sizes} />
+  ));
+}
 
 export function CaseStudyView({ study }: { study: CaseStudy }) {
   const currentIndex = site.caseStudies.findIndex(
     (item) => item.slug === study.slug,
   );
-  const screenshots = getScreenshots(study.screenshots);
-  const nextStudy = site.caseStudies[(currentIndex + 1) % site.caseStudies.length];
+  const next = site.caseStudies[(currentIndex + 1) % site.caseStudies.length];
 
   return (
-    <main id="main">
-      <section className="case-hero section-wrap">
-        <Link className="back-link" href="/#skybizz">
-          <ArrowLeft aria-hidden="true" size={16} />
-          {site.labels.backToWork}
+    <main className="case wrap" id="main">
+      <div className="case-header">
+        <Link className="underlined" href={`/#${study.anchor}`}>
+          <span aria-hidden="true">←</span> {labels.backToWork}
         </Link>
-        <p className="eyebrow">{site.labels.caseStudy}</p>
-        <RevealHeading as="h1" className="display-heading" lines={[study.name]} />
+        <p className="label">{labels.caseStudy}</p>
+        <RevealHeading as="h1" lines={[study.name]} />
         <p className="case-summary">{study.summary}</p>
-        <div className="case-facts">
+        <dl className="case-facts">
           {study.facts.map((fact) => (
             <div key={fact.label}>
-              <span className="eyebrow">{fact.label}</span>
-              <p>{fact.value}</p>
+              <dt className="label">{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
+      </div>
+      <Shot caption image={study.hero} priority sizes={sizes} />
+      <section className="case-block">
+        <RevealHeading lines={[labels.problem]} />
+        <Reveal as="p">{study.problem}</Reveal>
       </section>
-      <section className="case-body section-wrap">
-        <Reveal className="case-block">
-          <RevealHeading lines={[site.labels.problem]} />
-          <p>{study.problem}</p>
-        </Reveal>
-        {study.built && (
-          <Reveal className="case-block">
-            <RevealHeading lines={[study.built.heading]} />
-            <p>{study.built.text}</p>
-          </Reveal>
-        )}
-        <div className="case-block">
-          <RevealHeading lines={[site.labels.myRole]} />
-          <RoleList
-            items={study.role}
-            numbered={study.slug === "schoolos-ai"}
-          />
-        </div>
-        <div className="decision-section">
-          <Reveal>
-            <RevealHeading lines={[site.labels.decisions]} />
-          </Reveal>
-          <div className="decision-list">
-            {study.decisions.map((decision, index) => (
-              <Reveal
-                className="decision-row"
-                index={index}
-                key={decision.title}
-              >
-                <span className="decision-index">0{index + 1}</span>
-                <RevealHeading as="h3" lines={[decision.title]} />
-                <p>{decision.text}</p>
-              </Reveal>
+      <Shots images={study.afterProblem} />
+      {study.built && (
+        <section className="case-block">
+          <RevealHeading lines={[study.built.heading]} />
+          <Reveal as="p">{study.built.text}</Reveal>
+        </section>
+      )}
+      <Shots images={study.afterBuilt} />
+      <section className="case-block">
+        <RevealHeading lines={[labels.myRole]} />
+        <Rows items={study.role} numbered />
+      </section>
+      <Shots images={study.afterRole} />
+      <section className="case-block">
+        <RevealHeading lines={[labels.decisions]} />
+        <Rows items={study.decisions} numbered titleAs="h3" />
+      </section>
+      <Shots images={study.afterDecisions} />
+      {study.phones && (
+        <section className="case-phones">
+          <RevealHeading lines={[study.phones.line]} />
+          <div>
+            {study.phones.images.map((image, index) => (
+              <Phone image={image} index={index} key={image.src} />
             ))}
           </div>
-        </div>
-        {study.standing && (
-          <Reveal className="case-block case-standing">
-            <RevealHeading lines={[site.labels.standing]} />
-            <p>{study.standing}</p>
-          </Reveal>
-        )}
-        {screenshots.length > 0 && (
-          <div className="case-screenshots">
-            <RevealHeading lines={[site.labels.screenshots]} />
-            {screenshots.map((src, index) => (
-              <Screenshot
-                alt={`${study.name} ${site.labels.screenshot} ${index + 1}`}
-                key={src}
-                sizes="(max-width: 680px) 92vw, 1220px"
-                src={src}
-              />
-            ))}
-          </div>
-        )}
-        {study.demo && (
-          <Link className="button button-primary case-demo" href="/#contact">
-            {site.labels.askDemo}
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
-        )}
-        {study.website && (
+        </section>
+      )}
+      {study.standing && (
+        <section className="case-block">
+          <RevealHeading lines={[labels.standing]} />
+          <Reveal as="p">{study.standing}</Reveal>
+        </section>
+      )}
+      {study.demo && (
+        <p className="case-action">
+          <MagneticLink className="button" href="/#contact">
+            {labels.askDemo}
+          </MagneticLink>
+        </p>
+      )}
+      {study.website && (
+        <p className="case-action">
           <a
-            className="text-link case-external"
+            className="underlined"
             href={study.website}
             rel="noreferrer"
             target="_blank"
           >
-            {site.labels.visitSchool}
-            <ArrowUpRight aria-hidden="true" size={18} />
+            {labels.visitSchool} <span aria-hidden="true">↗</span>
+            <span className="visually-hidden"> ({labels.newTab})</span>
           </a>
-        )}
-      </section>
-      <section className="next-study section-wrap">
-        <p className="eyebrow">{site.labels.nextStudy}</p>
-        <Link href={`/work/${nextStudy.slug}`}>
-          <span>{nextStudy.name}</span>
-          <ArrowDownRight aria-hidden="true" size={28} />
+        </p>
+      )}
+      <section className="next-study">
+        <h2 className="label">{labels.nextStudy}</h2>
+        <Link href={`/work/${next.slug}`}>
+          <span className="draw">{next.name}</span>
+          <span aria-hidden="true">→</span>
         </Link>
       </section>
     </main>

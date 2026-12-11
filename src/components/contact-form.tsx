@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { MagneticButton } from "@/components/magnetic";
 import { site } from "@/content/site";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
@@ -82,9 +83,9 @@ export function ContactForm() {
         tabIndex={-1}
         type="checkbox"
       />
-      <button className="button button-primary" disabled={status === "sending"}>
+      <MagneticButton className="button" disabled={status === "sending"}>
         {status === "sending" ? site.labels.sending : site.labels.sendMessage}
-      </button>
+      </MagneticButton>
       <p aria-live="polite" className="form-status">
         {status === "success" ? site.labels.sent : ""}
         {status === "error" ? site.labels.sendFailed : ""}
