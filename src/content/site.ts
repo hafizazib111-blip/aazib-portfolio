@@ -621,7 +621,10 @@ export const site = {
     label: "Background",
     heading: ["*Background*"],
     items: [
-      "BS Software Engineering, University of Management and Technology, Lahore. 2024 to 2028.",
+      "BS Software Engineering, University of Management and Technology, Lahore",
+      "FSc Pre-Engineering, Punjab Group of Colleges, Lahore",
+      "Matriculation, Pak Crescent Model School, Lahore",
+      "Web Development, Peak Solutions",
       "Software quality training at Big Brains, testing a live web platform and an Android app.",
       "DevOps & DevSecOps Workshop, ISDI Limited, 2026.",
       "CS302: Software Engineering, Saylor University, 2026.",

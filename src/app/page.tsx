@@ -170,7 +170,7 @@ export default function Home() {
                 return (
                   <Reveal as="li" className="row" index={index} key={item}>
                     <strong>{lead}</strong>
-                    {rest}
+                    <span className="row-detail">{rest}</span>
                   </Reveal>
                 );
               })}

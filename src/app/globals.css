@@ -959,7 +959,7 @@ a:hover > span > .draw,
 
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   align-items: start;
   gap: clamp(36px, 6vw, 96px);
 }
@@ -976,6 +976,10 @@ a:hover > span > .draw,
   display: grid;
   grid-template-columns: 120px 1fr;
   gap: 18px;
+}
+
+.facts .row-detail {
+  color: var(--secondary);
 }
 
 .facts dt,
