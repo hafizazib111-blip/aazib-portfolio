@@ -6,7 +6,7 @@ import { Hero } from "@/components/hero";
 import { MagneticLink } from "@/components/magnetic";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { Rows } from "@/components/rows";
-import { Shot } from "@/components/shot";
+import { ProductCard } from "@/components/product-card";
 import { Tags } from "@/components/tags";
 import { Topics } from "@/components/topics";
 import { TradeScene } from "@/components/trade-scene";
@@ -72,17 +72,7 @@ export default function Home() {
             <Tags items={site.schoolos.platform} label={labels.platform} />
           </div>
         </div>
-        <div className="school-shots">
-          <Shot
-            image={site.schoolos.images[0]}
-            sizes="(max-width: 1440px) 92vw, 1312px"
-          />
-          <Shot
-            className="shot-overlap"
-            image={site.schoolos.images[1]}
-            sizes="280px"
-          />
-        </div>
+        <ProductCard className="school-card" product={site.schoolos.product} />
       </section>
 
       <section id="skybizz">
@@ -92,44 +82,33 @@ export default function Home() {
               <p className="label">{site.skybizz.label}</p>
               <RevealHeading lines={site.skybizz.heading} />
             </div>
-            <p>{site.skybizz.introduction}</p>
-          </div>
-          <div className="products">
-            {site.skybizz.products.map((product) => (
-              <article className="product" key={product.slug}>
-                <div className="product-meta">
-                  <p className="label">{product.label}</p>
-                  <p>{product.note}</p>
-                </div>
-                <h3>{product.name}</h3>
-                <p className="product-description">{product.description}</p>
-                <Shot
-                  className="shot-cover"
-                  image={product.image}
-                  sizes="(max-width: 900px) 92vw, 600px"
-                />
-                <div className="product-role">
-                  <h4 className="label">{labels.myRole}</h4>
-                  <Rows items={product.role} />
-                </div>
-                <Tags items={product.stack} label={labels.stack} />
-                <div className="links">
-                  <Link
-                    aria-label={`${labels.readCaseStudy}: ${product.name}`}
+            <div>
+              <p>{site.skybizz.introduction}</p>
+              {site.skybizz.website && (
+                <p className="links">
+                  <a
                     className="underlined"
-                    href={`/work/${product.slug}`}
+                    href={site.skybizz.website}
+                    rel="noreferrer"
+                    target="_blank"
                   >
-                    {labels.readCaseStudy}
-                  </Link>
-                  {product.demo && (
-                    <a className="underlined" href="#contact">
-                      {labels.askDemo}
-                    </a>
-                  )}
-                </div>
-              </article>
+                    {labels.visitSkybizz} <span aria-hidden="true">↗</span>
+                    <span className="visually-hidden"> ({labels.newTab})</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="sky-cards">
+            {site.skybizz.products.map((product) => (
+              <ProductCard key={product.slug} product={product} />
             ))}
           </div>
+          <p className="sky-demo">
+            <a className="underlined" href="#contact">
+              {labels.askDemo}
+            </a>
+          </p>
         </div>
         <TradeScene />
       </section>

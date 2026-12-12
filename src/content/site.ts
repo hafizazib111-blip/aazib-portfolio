@@ -1,6 +1,4 @@
-import { images, type WorkImage } from "@/content/images";
-
-export type RoleItem = { title: string; text: string };
+export type RoleItem = { title: string; text?: string };
 
 export type CaseStudy = {
   slug: string;
@@ -8,20 +6,179 @@ export type CaseStudy = {
   anchor: string;
   summary: string;
   facts: readonly { label: string; value: string }[];
-  hero: WorkImage;
+  product: Product;
   problem: string;
-  afterProblem?: readonly WorkImage[];
   built?: { heading: string; text: string };
-  afterBuilt?: readonly WorkImage[];
   role: readonly RoleItem[];
-  afterRole?: readonly WorkImage[];
   decisions: readonly RoleItem[];
-  afterDecisions?: readonly WorkImage[];
-  phones?: { line: string; images: readonly WorkImage[] };
   standing?: string;
-  website?: string;
   demo?: boolean;
 };
+
+export type Product = {
+  slug: string;
+  name: string;
+  title: string;
+  initial: string;
+  label: string;
+  meta: string;
+  tagline: string;
+  facts: readonly string[];
+  role: readonly string[];
+  tech: readonly string[];
+  build: readonly string[];
+  modules: readonly string[];
+  note: string;
+  website: string;
+};
+
+const products = {
+  schoolos: {
+    slug: "schoolos-ai",
+    name: "SchoolOS AI",
+    title: "SchoolOS *AI*",
+    initial: "S",
+    label: "School management platform",
+    meta: "Co-Founder & Product Lead · 2026 · schoolosai.com",
+    tagline:
+      "Attendance, fees and results for the whole school in one workspace.",
+    facts: [
+      "AI assistant that answers in English, Urdu and Roman Urdu",
+      "Separate workspaces for owners, principals, teachers and accountants, and portals for parents and students",
+      "Runs in the browser and can be added to a phone's home screen",
+    ],
+    role: [
+      "Set the product vision, roadmap and requirements",
+      "Turned how schools really work into modules and workflows",
+      "Defined what each role can see and do, and per-school settings",
+      "Verify every release with the Technical Lead before it ships",
+    ],
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel", "AI assistant"],
+    build: [
+      "Every record belongs to one school; one school never sees another",
+      "Change history for fee changes, result publishing and staff accounts",
+      "Nightly encrypted backups and sign-out after 30 minutes idle",
+    ],
+    modules: [
+      "Admissions",
+      "Inquiries",
+      "Students",
+      "Teachers",
+      "Staff attendance",
+      "Attendance",
+      "Timetable",
+      "Class diary",
+      "Calendar",
+      "Fees and challans",
+      "Online payments",
+      "Expenses",
+      "Exams and results",
+      "Report cards",
+      "Communications",
+      "Action Center",
+      "Reports",
+      "School performance",
+    ],
+    note: "opens the live website",
+    website: "https://schoolosai.com",
+  },
+  desktop: {
+    slug: "skybizz-desktop",
+    name: "SkyBizz Desktop",
+    title: "SkyBizz *Desktop*",
+    initial: "D",
+    label: "Windows ERP",
+    meta: "Co-Founder & Technical Lead · 2026 · Available now, one-time license",
+    tagline: "Sales, purchases, stock and ledgers for trading businesses.",
+    facts: [
+      "Sales, returns and GRN with barcode scanning",
+      "Customer and supplier ledgers with credit limits",
+      "One-time license, in use with multiple businesses",
+    ],
+    role: [
+      "Led the architecture, development and every release",
+      "Built the sales, purchase, stock, ledger and reporting modules",
+      "Ship updates that install over the old version and keep every record",
+    ],
+    tech: ["Electron", "React", "TypeScript", "SQLite"],
+    build: [
+      "Inventory valued at weighted average cost",
+      "Database migrations run in place with an automatic backup first",
+      "PDF invoices, daily backup and keyboard shortcuts for fast billing",
+    ],
+    modules: [
+      "New sale",
+      "Sales history",
+      "Returns",
+      "Customers",
+      "Customer ledger",
+      "Receive payment",
+      "Suppliers",
+      "Supplier ledger",
+      "New GRN",
+      "GRN history",
+      "Products",
+      "Product history",
+      "Low stock",
+      "Expenses",
+      "Petty cash",
+      "Reports",
+    ],
+    note: "or ask for a demo",
+    website: "",
+  },
+  cloud: {
+    slug: "skybizz-cloud",
+    name: "SkyBizz Cloud",
+    title: "SkyBizz *Cloud*",
+    initial: "C",
+    label: "Cloud ERP · In development",
+    meta: "Co-Founder & Technical Lead · 2026 · In development",
+    tagline: "One system for distributors, wholesalers and retailers.",
+    facts: [
+      "Many businesses on one platform, each with its own data",
+      "Owner, manager, cashier and accountant roles",
+      "Billing in cartons and pieces, with cash, bank, credit or split payment",
+    ],
+    role: [
+      "Lead the architecture and the build",
+      "Wrote the requirements, C4 diagrams, decision records and domain model before coding",
+      "Designed the desktop and phone screens in Figma",
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Row-level security",
+      "Tailwind CSS",
+      "Zod",
+      "Argon2",
+      "Vitest",
+      "Playwright",
+    ],
+    build: [
+      "Each business isolated with PostgreSQL row-level security",
+      "Business rules kept in TypeScript domain services",
+    ],
+    modules: [
+      "Sell",
+      "Held bills",
+      "Products",
+      "Purchases",
+      "Customers",
+      "Approvals",
+      "Day close",
+      "Performance",
+      "Reports",
+      "Assistant",
+      "Settings",
+      "Super admin",
+    ],
+    note: "in development",
+    website: "",
+  },
+} as const satisfies Record<string, Product>;
 
 export type SceneStage = {
   name: string;
@@ -112,12 +269,10 @@ const caseStudies: readonly CaseStudy[] = [
         value: "Next.js, TypeScript, Supabase, PostgreSQL, Vercel",
       },
     ],
-    hero: images.schoolPerformance,
+    product: products.schoolos,
     problem:
       "Private schools manage admissions, attendance and fees across registers, spreadsheets and messages. Owners struggle to see the full picture.",
-    afterProblem: [images.schoolAssistant],
     role: schoolRole,
-    afterRole: [images.schoolDashboard, images.schoolFees],
     decisions: [
       {
         title: "Every school is different.",
@@ -129,15 +284,9 @@ const caseStudies: readonly CaseStudy[] = [
       },
       {
         title: "No app store needed.",
-        text: "Schools install it straight from the browser on a phone or computer.",
+        text: "It runs in the browser and can be added to a phone's home screen, so schools start without installing software.",
       },
     ],
-    afterDecisions: [images.schoolWebsite, images.schoolWebsiteAssistant],
-    phones: {
-      line: "Fully responsive. Schools install it from the browser on a phone or computer.",
-      images: [images.schoolMobile],
-    },
-    website: "https://schoolosai.com",
   },
   {
     slug: "skybizz-desktop",
@@ -153,14 +302,13 @@ const caseStudies: readonly CaseStudy[] = [
       { label: "License", value: "One-time" },
       { label: "Stack", value: "Electron, React, TypeScript, SQLite" },
     ],
-    hero: images.desktopLogin,
+    product: products.desktop,
     problem:
       "Distributors, wholesalers and shops buy stock, sell on cash and credit, and need to know at any moment what is in stock, who owes money and what was sold. Many still keep this across registers and spreadsheets.",
     built: {
       heading: "What we built",
       text: "Goods receiving, sales and invoicing, inventory, returns, customer and supplier ledgers, expenses and reports, in one desktop app with a local database.",
     },
-    afterBuilt: [images.desktopDashboard],
     role: desktopRole,
     decisions: [
       {
@@ -168,8 +316,7 @@ const caseStudies: readonly CaseStudy[] = [
         text: "Business details live in settings, not in code, so a new business can start without custom work.",
       },
       {
-        title: "Local first.",
-        text: "The data sits on the business's own computer, so work continues when the internet drops.",
+        title: "Data stays on the business's own computer.",
       },
       {
         title: "Safe updates.",
@@ -197,16 +344,14 @@ const caseStudies: readonly CaseStudy[] = [
         value: "Next.js, TypeScript, Supabase, PostgreSQL (RLS), Vercel",
       },
     ],
-    hero: images.cloudBill,
+    product: products.cloud,
     problem:
       "Desktop software ties a business to one computer. Distributors, wholesalers and retailers also work in different ways, yet building separate software for each one is slow and costly.",
     built: {
       heading: "What we are building",
       text: "A single cloud ERP covering purchases, inventory, sales, ledgers and reports, with business-type packs and separate roles for owner, manager, cashier and accountant.",
     },
-    afterBuilt: [images.cloudPerformance],
     role: cloudRole,
-    afterRole: [images.cloudDashboard],
     decisions: [
       {
         title: "Documents before code.",
@@ -221,14 +366,6 @@ const caseStudies: readonly CaseStudy[] = [
         text: "The first release works online, so we deliver a dependable core before adding offline use.",
       },
     ],
-    phones: {
-      line: "Fully responsive on desktop, tablet and phone.",
-      images: [
-        images.cloudMobileDashboard,
-        images.cloudMobileBill,
-        images.cloudMobileCustomers,
-      ],
-    },
     standing: "In active development.",
   },
 ];
@@ -345,6 +482,10 @@ export const site = {
     sendFailed: "Your message could not be sent. Please try again.",
     required: "This field is required.",
     invalidEmail: "Enter a valid email address.",
+    modules: "Modules",
+    howBuilt: "How it is built",
+    visitSite: "Visit {host}",
+    visitSkybizz: "Visit SkyBizz Technologies",
   },
   hero: {
     label: "Founder · Technical Lead · Full-Stack Developer · Product Lead",
@@ -381,7 +522,7 @@ export const site = {
     name: "SchoolOS AI",
     heading: ["SchoolOS *AI*"],
     introduction:
-      "I co-founded SchoolOS AI, an AI-powered school management platform for schools in Pakistan. I lead the product and work with the Technical Lead, Abubaker Chughtai, across the full product lifecycle. Fully responsive, and schools install it from the browser on a phone or computer.",
+      "I co-founded SchoolOS AI, an AI-powered school management platform for schools in Pakistan. I lead the product and work with the Technical Lead, Abubaker Chughtai, across the full product lifecycle. Runs in the browser and can be added to a phone's home screen.",
     topics: ["Admissions", "Students", "Teachers", "Fees", "Attendance"],
     role: schoolRole,
     platform: [
@@ -392,47 +533,16 @@ export const site = {
       "Vercel",
       "AI assistant",
     ],
-    website: "https://schoolosai.com",
-    images: [images.schoolPerformance, images.schoolAssistantPanel],
+    website: products.schoolos.website,
+    product: products.schoolos,
   },
   skybizz: {
     label: "SkyBizz Technologies · Co-Founder & Technical Lead",
     heading: ["SkyBizz", "*Technologies*"],
     introduction:
       "I co-founded SkyBizz Technologies, an AI-native software house, with Abubaker Chughtai. We build our own ERP products and take paid software projects for clients in Pakistan and abroad. I lead the technical side of our products and of client projects, from requirements and scoping to delivery and support.",
-    products: [
-      {
-        slug: "skybizz-desktop",
-        label: "01 · Available now",
-        note: "One-time license",
-        name: "SkyBizz Desktop",
-        description:
-          "A Windows ERP any trading business can buy and run: sales, purchases, inventory, customer ledgers, invoicing and reports. Already in use with multiple businesses.",
-        image: images.desktopDashboard,
-        role: desktopRole,
-        stack: ["Electron", "React", "TypeScript", "SQLite"],
-        demo: true,
-      },
-      {
-        slug: "skybizz-cloud",
-        label: "02 · In development",
-        note: "Multi-tenant web",
-        name: "SkyBizz Cloud",
-        description:
-          "A multi-tenant web ERP for distributors, wholesalers and retailers, with one core system and business-type packs. Fully responsive on desktop, tablet and phone.",
-        image: images.cloudBill,
-        role: cloudRole,
-        stack: [
-          "Next.js",
-          "TypeScript",
-          "Supabase",
-          "PostgreSQL",
-          "Row-level security",
-          "Vercel",
-        ],
-        demo: false,
-      },
-    ],
+    website: "",
+    products: [products.desktop, products.cloud],
     scene: {
       label: "SkyBizz ERP",
       heading: "One entry. The whole business *updates.*",

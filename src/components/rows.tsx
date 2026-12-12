@@ -24,7 +24,7 @@ export function Rows({
           )}
           <div className="row-body">
             <Title className="row-title">{item.title}</Title>
-            <p>{item.text}</p>
+            {item.text && <p>{item.text}</p>}
           </div>
         </Reveal>
       ))}

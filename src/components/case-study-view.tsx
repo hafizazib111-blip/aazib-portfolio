@@ -2,18 +2,10 @@ import Link from "next/link";
 import { MagneticLink } from "@/components/magnetic";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { Rows } from "@/components/rows";
-import { Phone, Shot } from "@/components/shot";
-import type { WorkImage } from "@/content/images";
+import { ProductCard } from "@/components/product-card";
 import { site, type CaseStudy } from "@/content/site";
 
 const { labels } = site;
-const sizes = "(max-width: 1440px) 92vw, 1312px";
-
-function Shots({ images }: { images?: readonly WorkImage[] }) {
-  return images?.map((image) => (
-    <Shot caption image={image} key={image.src} sizes={sizes} />
-  ));
-}
 
 export function CaseStudyView({ study }: { study: CaseStudy }) {
   const currentIndex = site.caseStudies.findIndex(
@@ -39,39 +31,25 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           ))}
         </dl>
       </div>
-      <Shot caption image={study.hero} priority sizes={sizes} />
+      <ProductCard className="case-card" ownPage product={study.product} />
       <section className="case-block">
         <RevealHeading lines={[labels.problem]} />
         <Reveal as="p">{study.problem}</Reveal>
       </section>
-      <Shots images={study.afterProblem} />
       {study.built && (
         <section className="case-block">
           <RevealHeading lines={[study.built.heading]} />
           <Reveal as="p">{study.built.text}</Reveal>
         </section>
       )}
-      <Shots images={study.afterBuilt} />
       <section className="case-block">
         <RevealHeading lines={[labels.myRole]} />
         <Rows items={study.role} numbered />
       </section>
-      <Shots images={study.afterRole} />
       <section className="case-block">
         <RevealHeading lines={[labels.decisions]} />
         <Rows items={study.decisions} numbered titleAs="h3" />
       </section>
-      <Shots images={study.afterDecisions} />
-      {study.phones && (
-        <section className="case-phones">
-          <RevealHeading lines={[study.phones.line]} />
-          <div>
-            {study.phones.images.map((image, index) => (
-              <Phone image={image} index={index} key={image.src} />
-            ))}
-          </div>
-        </section>
-      )}
       {study.standing && (
         <section className="case-block">
           <RevealHeading lines={[labels.standing]} />
@@ -85,11 +63,11 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           </MagneticLink>
         </p>
       )}
-      {study.website && (
+      {study.product.website && (
         <p className="case-action">
           <a
             className="underlined"
-            href={study.website}
+            href={study.product.website}
             rel="noreferrer"
             target="_blank"
           >
