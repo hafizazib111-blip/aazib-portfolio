@@ -1,12 +1,19 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { absoluteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const lastModified = new Date(site.lastUpdated);
   return [
-    { url: baseUrl, changeFrequency: "monthly", priority: 1 },
+    {
+      url: absoluteUrl("/"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 1,
+    },
     ...site.caseStudies.map(({ slug }) => ({
-      url: `${baseUrl}/work/${slug}`,
+      url: absoluteUrl(`/work/${slug}`),
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

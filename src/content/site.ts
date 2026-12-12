@@ -155,11 +155,17 @@ const products = {
       "Zod",
       "Argon2",
       "Vitest",
+      "fast-check",
       "Playwright",
+      "axe-core",
+      "ExcelJS",
+      "pdf-lib",
+      "lucide-react",
     ],
     build: [
       "Each business isolated with PostgreSQL row-level security",
       "Business rules kept in TypeScript domain services",
+      "Its own sign-in, with passwords hashed using Argon2",
     ],
     modules: [
       "Sell",
@@ -341,7 +347,8 @@ const caseStudies: readonly CaseStudy[] = [
       { label: "Status", value: "In development" },
       {
         label: "Stack",
-        value: "Next.js, TypeScript, Supabase, PostgreSQL (RLS), Vercel",
+        value:
+          "Next.js, React, TypeScript (strict), PostgreSQL via pg with row-level security, Tailwind CSS, Zod, Argon2, Vitest with fast-check, Playwright with axe-core, ExcelJS, pdf-lib, lucide-react",
       },
     ],
     product: products.cloud,
@@ -349,7 +356,7 @@ const caseStudies: readonly CaseStudy[] = [
       "Desktop software ties a business to one computer. Distributors, wholesalers and retailers also work in different ways, yet building separate software for each one is slow and costly.",
     built: {
       heading: "What we are building",
-      text: "A single cloud ERP covering purchases, inventory, sales, ledgers and reports, with business-type packs and separate roles for owner, manager, cashier and accountant.",
+      text: "A single cloud ERP covering purchases, inventory, sales, ledgers and reports, with separate roles for owner, manager, cashier and accountant. Business-type packs, which shape the system to each kind of business, are planned.",
     },
     role: cloudRole,
     decisions: [
@@ -440,6 +447,7 @@ export const site = {
   shortName: "Aazib Shahbaz",
   roles: "Founder. Technical Lead. Full-Stack Developer. Product Lead.",
   title: "I build the software businesses run on.",
+  lastUpdated: "2026-12-13",
   description:
     "Muhammad Aazib Shahbaz, co-founder of SchoolOS AI and SkyBizz Technologies. Product lead of an AI school platform, and technical lead and full-stack developer of ERP software and client projects, in Lahore, Pakistan.",
   navigation: [
@@ -593,7 +601,7 @@ export const site = {
       },
       {
         name: "Cloud",
-        items: "Supabase, PostgreSQL, row-level security, Vercel",
+        items: "PostgreSQL, row-level security, Supabase for SchoolOS AI, Vercel for this site",
       },
       {
         name: "Data",

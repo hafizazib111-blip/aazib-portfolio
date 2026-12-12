@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/case-study-view";
 import { site } from "@/content/site";
+import { caseStudyText, pageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -11,22 +12,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const study = site.caseStudies.find((item) => item.slug === slug);
-  if (!study) return {};
-  return {
-    title: study.name,
-    description: study.summary,
-    openGraph: {
-      title: `${study.name} — ${site.name}`,
-      description: study.summary,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${study.name} — ${site.name}`,
-      description: study.summary,
-      images: [`/work/${study.slug}/opengraph-image`],
-    },
-  };
+  const text = caseStudyText(slug);
+  if (!text) return {};
+  return pageMetadata({
+    title: text.title,
+    description: text.description,
+    path: `/work/${slug}`,
+    image: `/work/${slug}/opengraph-image`,
+    imageAlt: text.imageAlt,
+    type: "article",
+  });
 }
 
 export default async function WorkPage({ params }: Props) {

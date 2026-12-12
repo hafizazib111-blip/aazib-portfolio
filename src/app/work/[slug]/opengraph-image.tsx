@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { site } from "@/content/site";
+import { shareImageSize } from "@/lib/page-metadata";
 
-export const alt = `${site.name} — ${site.labels.caseStudy}`;
-export const size = { width: 1200, height: 630 };
+export const alt = `${site.labels.caseStudy} by ${site.name}`;
+export const size = shareImageSize;
 export const contentType = "image/png";
 
 export function generateStaticParams() {

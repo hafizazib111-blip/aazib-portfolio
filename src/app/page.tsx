@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -11,9 +12,63 @@ import { Tags } from "@/components/tags";
 import { Topics } from "@/components/topics";
 import { TradeScene } from "@/components/trade-scene";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/page-metadata";
+import { absoluteUrl, siteUrl } from "@/lib/site-url";
 
 const hasCv = existsSync(join(process.cwd(), "public", "cv.pdf"));
 const { labels } = site;
+
+export const metadata: Metadata = pageMetadata({
+  title: `${site.name} — ${site.roles}`,
+  description: site.description,
+  path: "/",
+  image: "/opengraph-image",
+  imageAlt: `${site.name}: ${site.roles} ${site.title}`,
+  type: "website",
+});
+
+const personId = `${siteUrl}/#person`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      jobTitle: site.hero.label,
+      email: site.contact.email,
+      url: siteUrl,
+      image: absoluteUrl("/images/aazib.jpg"),
+      sameAs: [site.contact.linkedin, site.contact.github],
+      worksFor: [
+        {
+          "@type": "Organization",
+          name: site.schoolos.name,
+          url: site.schoolos.website,
+        },
+        { "@type": "Organization", name: "SkyBizz Technologies" },
+      ],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "University of Management and Technology",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lahore",
+        addressCountry: "Pakistan",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: site.name,
+      url: siteUrl,
+      inLanguage: "en",
+      author: { "@id": personId },
+    },
+  ],
+};
 
 function splitLead(item: string) {
   const index = item.indexOf(",");
@@ -23,6 +78,12 @@ function splitLead(item: string) {
 export default function Home() {
   return (
     <main id="main">
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
       <Hero />
 
       <section className="section wrap about" id="about">
