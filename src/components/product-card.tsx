@@ -1,3 +1,4 @@
+import { Cloud, GraduationCap, Monitor } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Accent } from "@/components/accent";
@@ -5,6 +6,8 @@ import { Reveal } from "@/components/reveal";
 import { site, type Product } from "@/content/site";
 
 const { labels } = site;
+
+const icons = { school: GraduationCap, desktop: Monitor, cloud: Cloud };
 
 function List({
   items,
@@ -81,17 +84,26 @@ export function ProductCard({
   ownPage?: boolean;
   className?: string;
 }) {
+  const Icon = icons[product.icon];
+
   return (
     <Reveal className={`pcard ${className}`}>
       <div className="pcard-cols">
         <div className="pcard-main">
-          <span aria-hidden="true" className="pcard-mono">
-            {product.initial}
-          </span>
-          <p className="pcard-label">{product.label}</p>
-          <p className="pcard-name">
-            <Accent text={product.title} />
-          </p>
+          <div className="pcard-head">
+            <Icon
+              aria-hidden="true"
+              className="pcard-icon"
+              color="#4d6b3c"
+              strokeWidth={1.6}
+            />
+            <div>
+              <p className="pcard-label">{product.label}</p>
+              <p className="pcard-name">
+                <Accent text={product.title} />
+              </p>
+            </div>
+          </div>
           <p className="pcard-meta">{product.meta}</p>
           <p className="pcard-tagline">{product.tagline}</p>
           <ol className="pcard-facts">

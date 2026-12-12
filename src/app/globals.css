@@ -1594,17 +1594,16 @@ a:hover > span > .draw,
   background: var(--raised);
 }
 
-.pcard-mono {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-family: var(--serif);
-  font-size: 30px;
-  font-style: italic;
-  line-height: 1;
+.pcard-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pcard-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
 }
 
 .pcard-label,
@@ -1615,10 +1614,6 @@ a:hover > span > .draw,
   letter-spacing: 1.3px;
   line-height: 1.45;
   text-transform: uppercase;
-}
-
-.pcard-label {
-  margin-top: 22px;
 }
 
 .pcard-name {
@@ -1911,6 +1906,11 @@ a:hover > span > .draw,
 
   .pcard-tagline {
     font-size: 19px;
+  }
+
+  .pcard-icon {
+    width: 26px;
+    height: 26px;
   }
 }
 

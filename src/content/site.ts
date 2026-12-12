@@ -19,7 +19,7 @@ export type Product = {
   slug: string;
   name: string;
   title: string;
-  initial: string;
+  icon: "school" | "desktop" | "cloud";
   label: string;
   meta: string;
   tagline: string;
@@ -37,7 +37,7 @@ const products = {
     slug: "schoolos-ai",
     name: "SchoolOS AI",
     title: "SchoolOS *AI*",
-    initial: "S",
+    icon: "school",
     label: "School management platform",
     meta: "Co-Founder & Product Lead · 2026 · schoolosai.com",
     tagline:
@@ -86,7 +86,7 @@ const products = {
     slug: "skybizz-desktop",
     name: "SkyBizz Desktop",
     title: "SkyBizz *Desktop*",
-    initial: "D",
+    icon: "desktop",
     label: "Windows ERP",
     meta: "Co-Founder & Technical Lead · 2026 · Available now, one-time license",
     tagline: "Sales, purchases, stock and ledgers for trading businesses.",
@@ -131,7 +131,7 @@ const products = {
     slug: "skybizz-cloud",
     name: "SkyBizz Cloud",
     title: "SkyBizz *Cloud*",
-    initial: "C",
+    icon: "cloud",
     label: "Cloud ERP · In development",
     meta: "Co-Founder & Technical Lead · 2026 · In development",
     tagline: "One system for distributors, wholesalers and retailers.",
