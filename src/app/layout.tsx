@@ -40,7 +40,6 @@ export const metadata: Metadata = {
   ...(googleVerification
     ? { verification: { google: googleVerification } }
     : {}),
-  icons: { icon: "/icon.svg" },
 };
 
 export default function RootLayout({
