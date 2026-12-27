@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import type { RoleItem } from "@/content/site";
+import type { CaseLink } from "@/content/site";
 
 export function Rows({
   items,
@@ -7,7 +8,7 @@ export function Rows({
   className = "",
   titleAs: Title = "strong",
 }: {
-  items: readonly RoleItem[];
+  items: readonly CaseLink[];
   numbered?: boolean;
   className?: string;
   titleAs?: "strong" | "h3";
@@ -23,7 +24,15 @@ export function Rows({
             </span>
           )}
           <div className="row-body">
-            <Title className="row-title">{item.title}</Title>
+            <Title className="row-title">
+              {item.href ? (
+                <Link className="underlined" href={item.href}>
+                  {item.title}
+                </Link>
+              ) : (
+                item.title
+              )}
+            </Title>
             {item.text && <p>{item.text}</p>}
           </div>
         </Reveal>

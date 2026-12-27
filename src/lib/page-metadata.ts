@@ -51,8 +51,10 @@ export function caseStudyText(slug: string) {
   const role = study.facts.find((fact) => fact.label === "Role")?.value;
   return {
     study,
-    title: `${study.name} case study — ${site.name}`,
-    description: `${study.summary} A case study by ${site.name}${role ? `, ${role}` : ""}.`,
+    title: `${study.metaTitle ?? `${study.name} case study`} — ${site.name}`,
+    description:
+      study.metaDescription ??
+      `${study.summary} A case study by ${site.name}${role ? `, ${role}` : ""}.`,
     imageAlt: `${study.name} case study by ${site.name}: ${study.summary}`,
   };
 }

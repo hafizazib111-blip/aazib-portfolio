@@ -3,6 +3,7 @@ import { MagneticLink } from "@/components/magnetic";
 import { Reveal, RevealHeading } from "@/components/reveal";
 import { Rows } from "@/components/rows";
 import { ProductCard } from "@/components/product-card";
+import { Tags } from "@/components/tags";
 import { site, type CaseStudy } from "@/content/site";
 
 const { labels } = site;
@@ -19,9 +20,9 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         <Link className="underlined" href={`/#${study.anchor}`}>
           <span aria-hidden="true">←</span> {labels.backToWork}
         </Link>
-        <p className="label">{labels.caseStudy}</p>
+        <p className="label">{study.label ?? labels.caseStudy}</p>
         <RevealHeading as="h1" lines={[study.name]} />
-        <p className="case-summary">{study.summary}</p>
+        <p className="case-summary">{study.summary.replace("-", "-\u2060")}</p>
         <dl className="case-facts">
           {study.facts.map((fact) => (
             <div key={fact.label}>
@@ -31,25 +32,49 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           ))}
         </dl>
       </div>
-      <ProductCard className="case-card" ownPage product={study.product} />
-      <section className="case-block">
-        <RevealHeading lines={[labels.problem]} />
-        <Reveal as="p">{study.problem}</Reveal>
-      </section>
+      {study.product && (
+        <ProductCard className="case-card" ownPage product={study.product} />
+      )}
+      {study.problem && (
+        <section className="case-block">
+          <RevealHeading lines={[labels.problem]} />
+          <Reveal as="p">{study.problem}</Reveal>
+        </section>
+      )}
       {study.built && (
         <section className="case-block">
           <RevealHeading lines={[study.built.heading]} />
           <Reveal as="p">{study.built.text}</Reveal>
         </section>
       )}
-      <section className="case-block">
-        <RevealHeading lines={[labels.myRole]} />
-        <Rows items={study.role} numbered />
-      </section>
-      <section className="case-block">
-        <RevealHeading lines={[labels.decisions]} />
-        <Rows items={study.decisions} numbered titleAs="h3" />
-      </section>
+      {study.role && (
+        <section className="case-block">
+          <RevealHeading lines={[labels.myRole]} />
+          <Rows items={study.role} numbered />
+        </section>
+      )}
+      {study.decisions && (
+        <section className="case-block">
+          <RevealHeading lines={[labels.decisions]} />
+          <Rows items={study.decisions} numbered titleAs="h3" />
+        </section>
+      )}
+      {study.sections?.map((section) => (
+        <section className="case-block" key={section.heading}>
+          <RevealHeading lines={[section.heading]} />
+          <div>
+            {section.text && (
+              <Reveal as="p" className="case-text">
+                {section.text}
+              </Reveal>
+            )}
+            {section.items && <Rows items={section.items} numbered titleAs="h3" />}
+            {section.tags && (
+              <Tags items={section.tags.items} label={section.tags.label} />
+            )}
+          </div>
+        </section>
+      ))}
       {study.standing && (
         <section className="case-block">
           <RevealHeading lines={[labels.standing]} />
@@ -63,7 +88,40 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           </MagneticLink>
         </p>
       )}
-      {study.product.website && (
+      {study.actions && (
+        <p className="case-action case-actions">
+          {study.actions.map((action, index) => {
+            const text = (
+              <>
+                {action.label} <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> ({labels.newTab})</span>
+              </>
+            );
+            return index === 0 ? (
+              <MagneticLink
+                className="button"
+                href={action.href}
+                key={action.href}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {text}
+              </MagneticLink>
+            ) : (
+              <a
+                className="underlined"
+                href={action.href}
+                key={action.href}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {text}
+              </a>
+            );
+          })}
+        </p>
+      )}
+      {study.product?.website && (
         <p className="case-action">
           <a
             className="underlined"

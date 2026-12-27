@@ -4,16 +4,31 @@ export type CaseStudy = {
   slug: string;
   name: string;
   anchor: string;
+  updated: string;
+  label?: string;
+  metaTitle?: string;
+  metaDescription?: string;
   summary: string;
   facts: readonly { label: string; value: string }[];
-  product: Product;
-  problem: string;
+  product?: Product;
+  problem?: string;
   built?: { heading: string; text: string };
-  role: readonly RoleItem[];
-  decisions: readonly RoleItem[];
+  role?: readonly RoleItem[];
+  decisions?: readonly RoleItem[];
+  sections?: readonly CaseSection[];
   standing?: string;
   demo?: boolean;
+  actions?: readonly { label: string; href: string }[];
 };
+
+export type CaseSection = {
+  heading: string;
+  text?: string;
+  items?: readonly CaseLink[];
+  tags?: { label: string; items: readonly string[] };
+};
+
+export type CaseLink = { title: string; text?: string; href?: string };
 
 export type Product = {
   slug: string;
@@ -84,8 +99,8 @@ const products = {
   },
   desktop: {
     slug: "skybizz-desktop",
-    name: "SkyBizz Desktop",
-    title: "SkyBizz *Desktop*",
+    name: "SkyBizz ERP Desktop",
+    title: "SkyBizz ERP *Desktop*",
     icon: "desktop",
     label: "Windows ERP",
     meta: "Co-Founder & Technical Lead · 2026 · Available now, one-time license",
@@ -129,11 +144,11 @@ const products = {
   },
   cloud: {
     slug: "skybizz-cloud",
-    name: "SkyBizz Cloud",
-    title: "SkyBizz *Cloud*",
+    name: "SkyBizz ERP Online",
+    title: "SkyBizz ERP *Online*",
     icon: "cloud",
-    label: "Cloud ERP · In development",
-    meta: "Co-Founder & Technical Lead · 2026 · In development",
+    label: "Cloud ERP · Early access",
+    meta: "Co-Founder & Technical Lead · 2026 · Early access",
     tagline: "One system for distributors, wholesalers and retailers.",
     facts: [
       "Many businesses on one platform, each with its own data",
@@ -181,7 +196,7 @@ const products = {
       "Settings",
       "Super admin",
     ],
-    note: "in development",
+    note: "early access",
     website: "",
   },
 } as const satisfies Record<string, Product>;
@@ -261,11 +276,14 @@ const cloudRole: readonly RoleItem[] = [
   },
 ];
 
+const skybizzUrl = "https://skybizz.tech";
+
 const caseStudies: readonly CaseStudy[] = [
   {
     slug: "schoolos-ai",
     name: "SchoolOS AI",
     anchor: "schoolos",
+    updated: "2026-12-13",
     summary: "School management with an AI assistant, built for Pakistan.",
     facts: [
       { label: "Role", value: "Co-Founder & Product Lead" },
@@ -296,8 +314,9 @@ const caseStudies: readonly CaseStudy[] = [
   },
   {
     slug: "skybizz-desktop",
-    name: "SkyBizz Desktop",
+    name: "SkyBizz ERP Desktop",
     anchor: "skybizz",
+    updated: "2026-12-27",
     summary: "A Windows ERP any trading business can buy and run.",
     facts: [
       { label: "Role", value: "Co-Founder & Technical Lead" },
@@ -339,12 +358,13 @@ const caseStudies: readonly CaseStudy[] = [
   },
   {
     slug: "skybizz-cloud",
-    name: "SkyBizz Cloud",
+    name: "SkyBizz ERP Online",
     anchor: "skybizz",
+    updated: "2026-12-27",
     summary: "One ERP for trading businesses of any type.",
     facts: [
       { label: "Role", value: "Co-Founder & Technical Lead" },
-      { label: "Status", value: "In development" },
+      { label: "Status", value: "Early access" },
       {
         label: "Stack",
         value:
@@ -373,7 +393,70 @@ const caseStudies: readonly CaseStudy[] = [
         text: "The first release works online, so we deliver a dependable core before adding offline use.",
       },
     ],
-    standing: "In active development.",
+    standing: "In early access.",
+  },
+  {
+    slug: "skybizz-technologies",
+    name: "SkyBizz Technologies",
+    anchor: "skybizz",
+    updated: "2026-12-27",
+    label: "Software house, Lahore",
+    metaTitle: "SkyBizz Technologies, software house in Lahore",
+    metaDescription:
+      "SkyBizz Technologies is a software house in Lahore, co-founded by Muhammad Aazib Shahbaz. Websites, apps, ERP and AI tools, with support after launch.",
+    summary:
+      "SkyBizz Technologies is a software house in Lahore. I co-founded it with Abubaker Chughtai. Clients tell us the problem. We build the software and support it after launch.",
+    facts: [
+      { label: "Role", value: "Co-Founder. Leads the technical side." },
+    ],
+    sections: [
+      {
+        heading: "What we build",
+        items: [
+          { title: "Websites and web apps" },
+          { title: "Mobile apps" },
+          { title: "Desktop and cloud software" },
+          { title: "ERP and business systems" },
+          { title: "AI tools and automation" },
+        ],
+      },
+      {
+        heading: "How we work",
+        text: "Every project starts with a written plan and a price. Clients see working software at each step and speak with the founders directly.",
+      },
+      {
+        heading: "Our products",
+        items: [
+          {
+            title: "SkyBizz ERP Desktop",
+            text: "For sales, purchase and stock on Windows.",
+            href: "/work/skybizz-desktop",
+          },
+          {
+            title: "SkyBizz ERP Online",
+            text: "Now in early access.",
+            href: "/work/skybizz-cloud",
+          },
+          {
+            title: "SchoolOS AI",
+            text: "A school management system for Pakistani schools.",
+            href: "/work/schoolos-ai",
+          },
+        ],
+      },
+      {
+        heading: "The website",
+        text: "The company site covers services, products, guides and articles.",
+        tags: {
+          label: "Stack",
+          items: ["Next.js", "React", "TypeScript"],
+        },
+      },
+    ],
+    actions: [
+      { label: "Visit skybizz.tech", href: skybizzUrl },
+      { label: "Get a quote", href: `${skybizzUrl}/contact` },
+    ],
   },
 ];
 
@@ -443,11 +526,18 @@ const stages: readonly SceneStage[] = [
 ];
 
 export const site = {
+  shareCard: {
+    label: "Co-Founder, SchoolOS AI and SkyBizz",
+    name: ["Muhammad", "Aazib Shahbaz"],
+    line: "I build the software businesses run on.",
+    address: "aazibshahbaz.me",
+    alt: "Portrait of Muhammad Aazib Shahbaz, Co-Founder, SchoolOS AI and SkyBizz. I build the software businesses run on. aazibshahbaz.me",
+  },
   name: "Muhammad Aazib Shahbaz",
   shortName: "Aazib Shahbaz",
   roles: "Founder. Technical Lead. Full-Stack Developer. Product Lead.",
   title: "I build the software businesses run on.",
-  lastUpdated: "2026-12-13",
+  lastUpdated: "2026-12-27",
   description:
     "Muhammad Aazib Shahbaz, co-founder of SchoolOS AI and SkyBizz Technologies. Product lead of an AI school platform, and technical lead and full-stack developer of ERP software and client projects, in Lahore, Pakistan.",
   navigation: [
@@ -549,7 +639,9 @@ export const site = {
     heading: ["SkyBizz", "*Technologies*"],
     introduction:
       "I co-founded SkyBizz Technologies, an AI-native software house, with Abubaker Chughtai. We build our own ERP products and take paid software projects for clients in Pakistan and abroad. I lead the technical side of our products and of client projects, from requirements and scoping to delivery and support.",
-    website: "",
+    slug: "skybizz-technologies",
+    name: "SkyBizz Technologies",
+    website: skybizzUrl,
     products: [products.desktop, products.cloud],
     scene: {
       label: "SkyBizz ERP",

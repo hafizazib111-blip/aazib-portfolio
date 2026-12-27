@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
   description: site.description,
   path: "/",
   image: "/opengraph-image",
-  imageAlt: `${site.name}: ${site.roles} ${site.title}`,
+  imageAlt: site.shareCard.alt,
   type: "website",
 });
 
@@ -47,7 +47,11 @@ const structuredData = {
           name: site.schoolos.name,
           url: site.schoolos.website,
         },
-        { "@type": "Organization", name: "SkyBizz Technologies" },
+        {
+          "@type": "Organization",
+          name: site.skybizz.name,
+          url: site.skybizz.website,
+        },
       ],
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -145,19 +149,24 @@ export default function Home() {
             </div>
             <div>
               <p>{site.skybizz.introduction}</p>
-              {site.skybizz.website && (
-                <p className="links">
-                  <a
-                    className="underlined"
-                    href={site.skybizz.website}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {labels.visitSkybizz} <span aria-hidden="true">↗</span>
-                    <span className="visually-hidden"> ({labels.newTab})</span>
-                  </a>
-                </p>
-              )}
+              <p className="links">
+                <Link
+                  aria-label={`${labels.readCaseStudy}: ${site.skybizz.name}`}
+                  className="underlined"
+                  href={`/work/${site.skybizz.slug}`}
+                >
+                  {labels.readCaseStudy}
+                </Link>
+                <a
+                  className="underlined"
+                  href={site.skybizz.website}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {labels.visitSkybizz} <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> ({labels.newTab})</span>
+                </a>
+              </p>
             </div>
           </div>
           <div className="sky-cards">

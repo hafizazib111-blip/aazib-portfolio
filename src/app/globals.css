@@ -1183,6 +1183,32 @@ a:hover > span > .draw,
   padding-bottom: clamp(40px, 5vw, 72px);
 }
 
+.case-actions .button {
+  column-gap: 6px;
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 30px;
+}
+
+.case-text {
+  color: var(--secondary);
+  font-size: 19px;
+}
+
+.case-text + .tags {
+  margin-top: 26px;
+}
+
+.row-title .underlined {
+  padding-block: 0 2px;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 .next-study {
   padding-top: 36px;
   border-top: 1px solid var(--hairline);
